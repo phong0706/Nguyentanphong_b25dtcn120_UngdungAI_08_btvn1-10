@@ -1,0 +1,4 @@
+3
+1001;Nguyen Van A;18;IT001;3.20
+1002;Tran Thi B;19;IT001;3.50
+1003;Le Van C;18;IT002;2.80

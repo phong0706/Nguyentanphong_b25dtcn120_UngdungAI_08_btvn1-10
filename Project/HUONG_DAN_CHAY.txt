@@ -1,0 +1,87 @@
+HUONG DAN CHAY CHUONG TRINH QUAN LY SINH VIEN (C)
+=================================================
+
+1. Yeu cau
+----------
+- Da cai dat trinh bien dich C (GCC/MinGW).
+- Co 3 file trong cung thu muc:
+  + main.c
+  + student.c
+  + student.h
+
+Thu muc hien tai cua ban (vi du):
+P:\RIKKEI\Ung dung AI\SS8\LS1\
+
+
+2. Cac buoc thuc hien tren Windows (CMD hoac terminal trong Cursor)
+-------------------------------------------------------------------
+
+BUOC 1: Mo cua so lenh tai thu muc chua code
+-------------------------------------------
+- Neu ban dang dung Cursor/VS Code:
+  + Mo thu muc LS1.
+  + Mo Terminal (Ctrl + ` hoac menu Terminal -> New Terminal).
+  + Kiem tra dong lenh dang o dung thu muc:
+      P:\RIKKEI\Ung dung AI\SS8\LS1>
+  + Neu chua dung, go:
+      cd "P:\RIKKEI\Ung dung AI\SS8\LS1"
+
+
+BUOC 2: Bien dich chuong trinh
+------------------------------
+- Go lenh sau de bien dich 2 file .c thanh 1 file .exe:
+
+  gcc main.c student.c -o student_manager.exe
+
+- Neu lenh chay xong MA KHONG bao loi, file student_manager.exe se duoc tao ra.
+- Co the kiem tra bang lenh:
+
+  dir
+
+  va tim dong: student_manager.exe
+
+
+BUOC 3: Chay chuong trinh
+-------------------------
+- Trong CMD thong thuong:
+
+  student_manager.exe
+
+- Trong PowerShell hoac terminal trong Cursor:
+
+  .\student_manager.exe
+
+- Sau khi chay, man hinh se hien:
+  + Danh sach 3 sinh vien mau duoc khoi tao san (bang gom cac cot: MSSV, Ho ten, Tuoi, Lop, GPA).
+  + Sau do hien MENU chuong trinh quan ly sinh vien.
+
+
+4. Su dung chuong trinh
+-----------------------
+- Nhan cac so theo MENU roi nhan Enter:
+  1 - Them sinh vien moi.
+  2 - Hien thi danh sach sinh vien.
+  3 - Tim kiem sinh vien theo MSSV.
+  4 - Cap nhat thong tin sinh vien theo MSSV.
+  5 - Xoa sinh vien theo MSSV.
+  6 - Luu danh sach sinh vien ra file students.txt.
+  7 - Doc danh sach sinh vien tu file students.txt.
+  0 - Thoat chuong trinh.
+
+
+5. Loi thuong gap
+-----------------
+- Bao loi: 'gcc' is not recognized as an internal or external command
+  -> Chua cai GCC/MinGW hoac chua them vao PATH.
+
+- Bao loi: '.' is not recognized as an internal or external command
+  -> Dang dung CMD ma go ./student_manager.exe
+  -> Dung: student_manager.exe
+
+- Khong thay file student_manager.exe
+  -> Kiem tra lai lenh bien dich co loi khong.
+
+
+Neu ban gap loi cu the, hay chup man hinh hoac copy thong bao loi va hoi lai trong Cursor AI.
+
+

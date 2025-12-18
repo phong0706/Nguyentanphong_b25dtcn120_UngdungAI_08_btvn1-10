@@ -1,0 +1,51 @@
+1. Bản đồ cấu trúc (Ai làm việc gì?)
+Dự án được chia làm 3 phần chính để dễ quản lý:
+
+student.h (Cái khung): Khai báo "hình dáng" của một sinh viên (gồm tên, tuổi, MSSV, lớp, GPA) và liệt kê tên các việc mà chương trình có thể làm.
+
+student.c (Cánh tay): Chứa các hướng dẫn chi tiết để thực hiện từng việc (cách thêm, cách xóa, cách lưu file...).
+
+main.c (Bộ não điều khiển): Nơi chương trình bắt đầu chạy, hiển thị menu và chờ bạn ra lệnh.
+
+2. Luồng chạy chi tiết của chương trình
+Chương trình vận hành theo 4 giai đoạn chính sau đây:
+
+Giai đoạn 1: Chuẩn bị (Khởi tạo)
+Ngay khi bạn vừa chạy file .exe, chương trình sẽ thực hiện các bước:
+
+Tạo bộ nhớ tạm: Nó dọn sẵn một khoảng trống trong bộ nhớ máy tính để chứa tối đa 1000 sinh viên (MAX_STUDENTS).
+
+Nạp dữ liệu mẫu: Chương trình tự động điền sẵn thông tin của 3 sinh viên mẫu (Nguyễn Văn A, Trần Thị B, Lê Văn C) để bạn thấy dữ liệu ngay lập tức mà chưa cần nhập gì cả.
+
+Giai đoạn 2: Vòng lặp Menu (Chờ đợi lệnh)
+Sau khi nạp dữ liệu mẫu, chương trình rơi vào một vòng lặp vô tận (vòng lặp do...while):
+
+Nó in ra một cái bảng Menu từ 0 đến 8.
+
+Nó đứng im đợi bạn nhập một con số từ bàn phím.
+
+Giai đoạn 3: Thực hiện công việc (Xử lý)
+Khi bạn nhập một số, bộ não (main.c) sẽ dùng cấu trúc switch-case để quyết định gọi "cánh tay" nào ở student.c làm việc:
+
+
+Nếu chọn 1 (Thêm): Chương trình yêu cầu bạn nhập thông tin, kiểm tra xem MSSV có bị trùng không rồi mới đưa vào danh sách.
+
+
+Nếu chọn 6 (Lưu file): Chương trình mở file students.txt, viết toàn bộ danh sách hiện có vào đó rồi đóng file lại.
+
+
+Nếu chọn 5 (Xóa): Nó tìm vị trí sinh viên có MSSV đó, rồi "dồn" các sinh viên phía sau lên để lấp chỗ trống.
+
+Giai đoạn 4: Kết thúc
+Chương trình chỉ dừng lại khi bạn nhập số 0. Lúc này vòng lặp bị phá vỡ và chương trình đóng lại.
+
+3. Luồng dữ liệu đi đâu? (Quan trọng)
+Bạn cần phân biệt giữa Bộ nhớ RAM và Ổ cứng:
+
+Khi đang chạy: Mọi thao tác thêm, sửa, xóa đều diễn ra trên RAM (biến students[]). Nếu bạn tắt máy mà chưa nhấn phím 6, mọi thay đổi sẽ mất sạch.
+
+
+Khi nhấn phím 6 (Save): Dữ liệu từ RAM được chép xuống Ổ cứng (file students.txt) để lưu trữ lâu dài.
+
+
+Khi nhấn phím 7 (Load): Dữ liệu từ file students.txt trên ổ cứng được nạp ngược lại lên RAM để chương trình xử lý.
